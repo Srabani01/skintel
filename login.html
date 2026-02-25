@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — Skintel AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Skintel <em>AI</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quiz.html">Skin &amp; Hair Quiz</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="chatbot.html">AI Advisor</a></li>
+  </ul>
+  <div class="nav-auth">
+    <a href="login.html" class="btn-outline">Login</a>
+    <a href="signup.html" class="btn-gold">Get Started</a>
+  </div>
+  <button class="hamburger" id="hamburger">☰</button>
+</nav>
+
+<div class="auth-wrapper">
+  <!-- Left panel -->
+  <div class="auth-left">
+    <div class="auth-left-inner">
+      <span class="sec-eyebrow">Welcome back</span>
+      <h2>Good to see<br/>you again.</h2>
+      <p>Your skin and hair profile, recommendations, and saved routines are waiting for you.</p>
+      <div class="auth-perks">
+        <div class="auth-perk">
+          <div class="perk-icon">🧬</div>
+          <div class="perk-text">
+            <strong>Personalised Profile</strong>
+            <span>Your skin &amp; hair analysis saved across sessions</span>
+          </div>
+        </div>
+        <div class="auth-perk">
+          <div class="perk-icon">⚖️</div>
+          <div class="perk-text">
+            <strong>Price History</strong>
+            <span>Track price changes across 15+ platforms</span>
+          </div>
+        </div>
+        <div class="auth-perk">
+          <div class="perk-icon">🤖</div>
+          <div class="perk-text">
+            <strong>AI Chat History</strong>
+            <span>Continue conversations with Skia, your advisor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel: Form -->
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <h1>Login</h1>
+      <p class="form-sub">Enter your credentials to access your account.</p>
+
+      <div class="field-group">
+        <label class="field-label">Email Address</label>
+        <input type="email" id="l-email" class="field-input" placeholder="you@example.com"/>
+        <span class="field-err" id="l-email-err">Please enter a valid email address.</span>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <input type="password" id="l-pass" class="field-input" placeholder="Your password"/>
+        <span class="field-err" id="l-pass-err">Password is required.</span>
+      </div>
+
+      <div style="text-align:right;margin-top:-8px;margin-bottom:20px">
+        <button class="btn-ghost-sm">Forgot password?</button>
+      </div>
+
+      <button class="auth-btn" id="login-btn" onclick="handleLogin()">Login to Skintel AI →</button>
+
+      <div class="form-divider">or</div>
+
+      <div class="auth-note">
+        Don't have an account? <a href="signup.html">Create one free</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+function handleLogin() {
+  const email = document.getElementById('l-email');
+  const pass  = document.getElementById('l-pass');
+  const eErr  = document.getElementById('l-email-err');
+  const pErr  = document.getElementById('l-pass-err');
+  let ok = true;
+
+  const validate = (input, err, test) => {
+    if (!test) { input.classList.add('err'); err.classList.add('show'); ok = false; }
+    else        { input.classList.remove('err'); err.classList.remove('show'); }
+  };
+
+  validate(email, eErr, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+  validate(pass, pErr, pass.value.length > 0);
+  if (!ok) return;
+
+  const btn = document.getElementById('login-btn');
+  btn.textContent = 'Logging in…'; btn.disabled = true;
+  setTimeout(() => {
+    showToast('✓ Welcome back to Skintel AI!', 'success');
+    setTimeout(() => window.location.href = 'quiz.html', 800);
+  }, 1200);
+}
+
+['l-email','l-pass'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up — Skintel AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Skintel <em>AI</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quiz.html">Skin &amp; Hair Quiz</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="chatbot.html">AI Advisor</a></li>
+  </ul>
+  <div class="nav-auth">
+    <a href="login.html" class="btn-outline">Login</a>
+    <a href="signup.html" class="btn-gold">Get Started</a>
+  </div>
+  <button class="hamburger" id="hamburger">☰</button>
+</nav>
+
+<div class="auth-wrapper">
+  <!-- Left -->
+  <div class="auth-left">
+    <div class="auth-left-inner">
+      <span class="sec-eyebrow">Create your account</span>
+      <h2>Start your skin<br/>&amp; hair journey.</h2>
+      <p>Free forever. No credit card. Just science-backed recommendations tailored to you.</p>
+      <div class="auth-perks">
+        <div class="auth-perk">
+          <div class="perk-icon">🧬</div>
+          <div class="perk-text"><strong>Full Skin &amp; Hair Analysis</strong><span>Quiz-based + AI selfie analysis (coming soon)</span></div>
+        </div>
+        <div class="auth-perk">
+          <div class="perk-icon">⚖️</div>
+          <div class="perk-text"><strong>15+ Platform Comparison</strong><span>Amazon, Nykaa, Flipkart, Myntra &amp; more</span></div>
+        </div>
+        <div class="auth-perk">
+          <div class="perk-icon">🔐</div>
+          <div class="perk-text"><strong>Real OTP Verification</strong><span>SMS-verified accounts only. No fake registrations.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Multi-step form -->
+  <div class="auth-right">
+    <div class="auth-form-box">
+
+      <!-- STEP 1: Registration -->
+      <div id="s-register">
+        <h1>Create Account</h1>
+        <p class="form-sub">Fill in your details — takes less than a minute.</p>
+
+        <div class="field-group">
+          <label class="field-label">Full Name</label>
+          <input type="text" id="r-name" class="field-input" placeholder="Your full name (first + last)"/>
+          <span class="field-err" id="r-name-err">Please enter your full name (first and last).</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Email Address</label>
+          <input type="email" id="r-email" class="field-input" placeholder="you@example.com"/>
+          <span class="field-err" id="r-email-err">Please enter a valid email address.</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Mobile Number</label>
+          <div style="display:flex;gap:8px">
+            <select class="field-input" id="r-cc" style="width:100px;flex-shrink:0">
+              <option value="+91">🇮🇳 +91</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+61">🇦🇺 +61</option>
+            </select>
+            <input type="tel" id="r-phone" class="field-input" placeholder="10-digit mobile number"/>
+          </div>
+          <span class="field-err" id="r-phone-err">Please enter a valid 10-digit mobile number.</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Password</label>
+          <input type="password" id="r-pass" class="field-input" placeholder="Create a strong password" oninput="strengthCheck(this.value)"/>
+          <span class="field-err" id="r-pass-err">Must be 8+ chars with uppercase, lowercase, number &amp; special character.</span>
+          <div class="pw-strength">
+            <div class="pw-bar"><div class="pw-fill" id="pw-fill"></div></div>
+            <div class="pw-text" id="pw-text">Minimum 8 characters with mixed case, number &amp; symbol</div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Confirm Password</label>
+          <input type="password" id="r-pass2" class="field-input" placeholder="Repeat your password"/>
+          <span class="field-err" id="r-pass2-err">Passwords do not match.</span>
+        </div>
+
+        <button class="auth-btn" id="reg-btn" onclick="submitRegistration()">Send Verification OTP →</button>
+        <div class="auth-note">Already have an account? <a href="login.html">Login</a></div>
+      </div>
+
+      <!-- STEP 2: OTP -->
+      <div id="s-otp" style="display:none">
+        <h1>Verify Mobile</h1>
+        <p class="form-sub">Enter the 6-digit OTP sent to your mobile.</p>
+        <p class="otp-info" id="otp-sent-to" style="color:var(--gold-light);font-weight:600;margin-bottom:20px;"></p>
+
+        <div class="otp-grid">
+          <input type="text" maxlength="1" class="otp-cell" oninput="otpType(this,0)" onkeydown="otpBack(event,0)"/>
+          <input type="text" maxlength="1" class="otp-cell" oninput="otpType(this,1)" onkeydown="otpBack(event,1)"/>
+          <input type="text" maxlength="1" class="otp-cell" oninput="otpType(this,2)" onkeydown="otpBack(event,2)"/>
+          <input type="text" maxlength="1" class="otp-cell" oninput="otpType(this,3)" onkeydown="otpBack(event,3)"/>
+          <input type="text" maxlength="1" class="otp-cell" oninput="otpType(this,4)" onkeydown="otpBack(event,4)"/>
+          <input type="text" maxlength="1" class="otp-cell" oninput="otpType(this,5)" onkeydown="otpBack(event,5)"/>
+        </div>
+        <span class="field-err" id="otp-err" style="display:none;font-size:13px;color:var(--red);margin-bottom:12px;display:block"></span>
+
+        <div class="resend-row">
+          Didn't receive it?
+          <button class="btn-ghost-sm" id="resend-btn" onclick="resendOtp()" disabled>Resend OTP</button>
+          <span id="resend-timer" style="color:var(--text-3)"></span>
+        </div>
+
+        <button class="auth-btn" style="margin-top:20px" id="verify-btn" onclick="verifyOtp()">Verify &amp; Create Account →</button>
+        <div class="auth-note" style="margin-top:16px">
+          <button class="btn-ghost-sm" onclick="goBack()">← Change mobile number</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Success -->
+      <div id="s-success" style="display:none">
+        <div class="success-box">
+          <div class="success-icon">🎉</div>
+          <h1 style="margin-bottom:12px">Account Created!</h1>
+          <p class="form-sub" id="welcome-name"></p>
+          <p style="font-size:14px;color:var(--text-2);margin-bottom:32px;line-height:1.7">
+            Your account is fully verified and ready. Let's start by understanding your skin and hair profile.
+          </p>
+          <a href="quiz.html" class="btn-gold lg" style="display:inline-block">Start Skin &amp; Hair Quiz →</a>
+          <div style="margin-top:16px">
+            <a href="products.html" style="font-size:13px;color:var(--text-3)">Browse products instead</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+let _otp = '', _resendInterval;
+
+function strengthCheck(val) {
+  const fill = document.getElementById('pw-fill');
+  const text = document.getElementById('pw-text');
+  let s = 0;
+  if (val.length >= 8) s++;
+  if (/[A-Z]/.test(val)) s++;
+  if (/[a-z]/.test(val)) s++;
+  if (/[0-9]/.test(val)) s++;
+  if (/[@_$#!%*?&]/.test(val)) s++;
+  const colors = ['','#C4645A','#D4A540','#D4A540','#6BAE7A','#4A9E5A'];
+  const labels = ['','Weak','Fair','Moderate','Strong','Very strong ✓'];
+  fill.style.width = (s/5*100)+'%';
+  fill.style.background = colors[s] || colors[1];
+  text.textContent = s===5 ? '✓ Very strong password' : `Strength: ${labels[s]||''}`;
+  text.style.color = colors[s] || 'var(--text-3)';
+}
+
+function submitRegistration() {
+  const name  = document.getElementById('r-name');
+  const email = document.getElementById('r-email');
+  const phone = document.getElementById('r-phone');
+  const pass  = document.getElementById('r-pass');
+  const pass2 = document.getElementById('r-pass2');
+  let ok = true;
+
+  function check(input, errId, test) {
+    if (!test) { input.classList.add('err'); document.getElementById(errId).classList.add('show'); ok=false; }
+    else        { input.classList.remove('err'); document.getElementById(errId).classList.remove('show'); }
+  }
+
+  check(name,  'r-name-err',  name.value.trim().split(/\s+/).length >= 2);
+  check(email, 'r-email-err', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+  check(phone, 'r-phone-err', phone.value.replace(/\D/,'').length >= 10);
+  const p = pass.value;
+  check(pass, 'r-pass-err', p.length>=8 && /[A-Z]/.test(p) && /[a-z]/.test(p) && /[0-9]/.test(p) && /[@_$#!%*?&]/.test(p));
+  check(pass2,'r-pass2-err', pass2.value === pass.value && pass2.value.length>0);
+  if (!ok) return;
+
+  const btn = document.getElementById('reg-btn');
+  btn.textContent = 'Sending OTP…'; btn.disabled = true;
+
+  _otp = Math.floor(100000+Math.random()*900000).toString();
+  console.info(`%c[Skintel AI Demo] OTP: ${_otp}`, 'color:#D4AF64;font-size:14px;font-weight:bold');
+
+  const cc = document.getElementById('r-cc').value;
+  setTimeout(() => {
+    document.getElementById('s-register').style.display = 'none';
+    document.getElementById('s-otp').style.display = 'block';
+    document.getElementById('otp-sent-to').textContent = cc + ' ' + phone.value;
+    showToast(`Demo OTP sent → ${_otp} (check console)`, 'success');
+    startResend(); document.querySelector('.otp-cell').focus();
+  }, 1000);
+}
+
+function startResend() {
+  let t = 30;
+  const btn = document.getElementById('resend-btn');
+  const timer = document.getElementById('resend-timer');
+  btn.disabled = true;
+  clearInterval(_resendInterval);
+  _resendInterval = setInterval(() => {
+    timer.textContent = `(${t}s)`;
+    if (--t < 0) {
+      clearInterval(_resendInterval);
+      btn.disabled = false; timer.textContent = '';
+    }
+  }, 1000);
+}
+
+function resendOtp() {
+  _otp = Math.floor(100000+Math.random()*900000).toString();
+  console.info(`%c[Skintel AI Demo] New OTP: ${_otp}`, 'color:#D4AF64;font-size:14px;font-weight:bold');
+  document.querySelectorAll('.otp-cell').forEach(c => { c.value=''; c.classList.remove('err'); });
+  document.getElementById('otp-err').style.display = 'none';
+  showToast(`New OTP → ${_otp}`, 'success');
+  startResend(); document.querySelector('.otp-cell').focus();
+}
+
+function otpType(input, idx) {
+  input.value = input.value.replace(/\D/,'');
+  input.classList.remove('err');
+  if (input.value) {
+    const cells = document.querySelectorAll('.otp-cell');
+    if (idx < 5) cells[idx+1].focus();
+    else verifyOtp();
+  }
+}
+
+function otpBack(e, idx) {
+  if (e.key === 'Backspace') {
+    const cells = document.querySelectorAll('.otp-cell');
+    if (!cells[idx].value && idx > 0) { cells[idx-1].focus(); cells[idx-1].value = ''; }
+  }
+}
+
+function verifyOtp() {
+  const cells = document.querySelectorAll('.otp-cell');
+  const entered = Array.from(cells).map(c=>c.value).join('');
+  const errEl = document.getElementById('otp-err');
+
+  if (entered.length < 6) { errEl.textContent = 'Please enter all 6 digits.'; errEl.style.display='block'; return; }
+  if (entered !== _otp) {
+    errEl.textContent = 'Incorrect OTP. Please try again.'; errEl.style.display='block';
+    cells.forEach(c=>{ c.value=''; c.classList.add('err'); }); cells[0].focus(); return;
+  }
+  errEl.style.display = 'none';
+  const btn = document.getElementById('verify-btn');
+  btn.textContent = 'Verifying…'; btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('s-otp').style.display = 'none';
+    document.getElementById('s-success').style.display = 'block';
+    const name = document.getElementById('r-name').value.split(' ')[0];
+    document.getElementById('welcome-name').textContent = `Welcome, ${name}! Your account is verified and ready.`;
+  }, 1000);
+}
+
+function goBack() {
+  document.getElementById('s-otp').style.display = 'none';
+  document.getElementById('s-register').style.display = 'block';
+  const btn = document.getElementById('reg-btn'); btn.textContent='Send Verification OTP →'; btn.disabled=false;
+}
+</script>
+</body>
+</html>

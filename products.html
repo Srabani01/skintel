@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products — Skintel AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Skintel <em>AI</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quiz.html">Skin &amp; Hair Quiz</a></li>
+    <li><a href="products.html" class="active">Products</a></li>
+    <li><a href="chatbot.html">AI Advisor</a></li>
+  </ul>
+  <div class="nav-auth">
+    <a href="login.html" class="btn-outline">Login</a>
+    <a href="signup.html" class="btn-gold">Get Started</a>
+  </div>
+  <button class="hamburger" id="hamburger">☰</button>
+</nav>
+
+<div class="products-page">
+  <div class="products-header">
+    <span class="sec-eyebrow">Verified Product Database</span>
+    <h1 class="sec-title">Find. Compare. Buy Smart.</h1>
+    <p style="color:var(--text-2);font-size:16px;margin-top:12px;max-width:560px">Ingredient-matched, safety-verified products for skin and hair. Every price compared live across 15+ platforms.</p>
+  </div>
+
+  <div class="products-controls">
+    <div class="filter-group" id="filter-group">
+      <button class="filter-chip active" data-cat="all" onclick="setFilter('all',this)">All</button>
+      <button class="filter-chip" data-cat="acne" onclick="setFilter('acne',this)">Acne</button>
+      <button class="filter-chip" data-cat="pigmentation" onclick="setFilter('pigmentation',this)">Pigmentation</button>
+      <button class="filter-chip" data-cat="dryness" onclick="setFilter('dryness',this)">Dryness</button>
+      <button class="filter-chip" data-cat="dullness" onclick="setFilter('dullness',this)">Dullness</button>
+      <button class="filter-chip" data-cat="aging" onclick="setFilter('aging',this)">Anti-Aging</button>
+      <button class="filter-chip" data-cat="hair_fall" onclick="setFilter('hair_fall',this)">Hair Fall</button>
+      <button class="filter-chip" data-cat="dandruff" onclick="setFilter('dandruff',this)">Dandruff</button>
+      <button class="filter-chip" data-cat="frizz" onclick="setFilter('frizz',this)">Frizz</button>
+      <button class="filter-chip" data-cat="scalp" onclick="setFilter('scalp',this)">Scalp</button>
+    </div>
+    <select class="sort-select" id="sort-sel" onchange="renderGrid()">
+      <option value="default">Sort: Default</option>
+      <option value="price_asc">Price: Low to High</option>
+      <option value="rating">Top Rated</option>
+    </select>
+  </div>
+
+  <div class="prod-grid" id="prod-grid"></div>
+</div>
+
+<footer style="margin-top:80px">
+  <div class="footer-bottom">© 2025 Skintel AI · <a href="index.html" style="color:var(--gold)">Home</a></div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+const PRODUCTS = [
+  {
+    id:1, emoji:'🧴', name:'Niacinamide 10% + Zinc 1%', brand:'The Ordinary',
+    cat:'acne', type:'skin', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Acne','Oiliness','Pore Care'], ings:['Niacinamide','Zinc PCA'],
+    prices:[
+      {store:'Amazon',   price:499, rating:4.4, delivery:'2 Days', url:'https://www.amazon.in'},
+      {store:'Nykaa',    price:520, rating:4.6, delivery:'3 Days', url:'https://www.nykaa.com'},
+      {store:'Flipkart', price:480, rating:4.2, delivery:'4 Days', url:'https://www.flipkart.com'},
+      {store:'Purplle',  price:510, rating:4.1, delivery:'5 Days', url:'https://www.purplle.com'},
+    ]
+  },
+  {
+    id:2, emoji:'✨', name:'Vitamin C 23% + HA Spheres 2%', brand:'The Ordinary',
+    cat:'pigmentation', type:'skin', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Brightening','Dark Spots','Glow'], ings:['Ascorbic Acid','Hyaluronic Acid'],
+    prices:[
+      {store:'Amazon',   price:890, rating:4.3, delivery:'2 Days', url:'https://www.amazon.in'},
+      {store:'Nykaa',    price:950, rating:4.5, delivery:'3 Days', url:'https://www.nykaa.com'},
+      {store:'Myntra',   price:870, rating:4.1, delivery:'5 Days', url:'https://www.myntra.com'},
+    ]
+  },
+  {
+    id:3, emoji:'💦', name:'Hyaluronic Acid 2% + B5', brand:'The Ordinary',
+    cat:'dryness', type:'skin', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Hydration','Barrier','Dryness'], ings:['Hyaluronic Acid','Vitamin B5'],
+    prices:[
+      {store:'Amazon',   price:650, rating:4.5, delivery:'1 Day',  url:'https://www.amazon.in'},
+      {store:'Nykaa',    price:690, rating:4.7, delivery:'2 Days', url:'https://www.nykaa.com'},
+      {store:'Flipkart', price:620, rating:4.3, delivery:'3 Days', url:'https://www.flipkart.com'},
+    ]
+  },
+  {
+    id:4, emoji:'🌟', name:'Alpha Arbutin 2% + HA', brand:'The Ordinary',
+    cat:'pigmentation', type:'skin', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Dark Spots','Pigmentation','Brightening'], ings:['Alpha Arbutin','Hyaluronic Acid'],
+    prices:[
+      {store:'Amazon',   price:750, rating:4.4, delivery:'2 Days', url:'https://www.amazon.in'},
+      {store:'Nykaa',    price:800, rating:4.6, delivery:'3 Days', url:'https://www.nykaa.com'},
+      {store:'Purplle',  price:720, rating:4.2, delivery:'4 Days', url:'https://www.purplle.com'},
+      {store:'Tira',     price:780, rating:4.5, delivery:'3 Days', url:'https://www.tirabeauty.com'},
+    ]
+  },
+  {
+    id:5, emoji:'🌿', name:'Moisturising Cream with Ceramides', brand:'CeraVe',
+    cat:'dryness', type:'skin', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Barrier Repair','Sensitive','Ceramides'], ings:['Ceramides','Niacinamide','Hyaluronic Acid'],
+    prices:[
+      {store:'Amazon',   price:1299, rating:4.6, delivery:'2 Days', url:'https://www.amazon.in'},
+      {store:'Nykaa',    price:1350, rating:4.7, delivery:'3 Days', url:'https://www.nykaa.com'},
+      {store:'Flipkart', price:1249, rating:4.4, delivery:'4 Days', url:'https://www.flipkart.com'},
+      {store:'Tira',     price:1320, rating:4.5, delivery:'2 Days', url:'https://www.tirabeauty.com'},
+    ]
+  },
+  {
+    id:6, emoji:'⚗️', name:'Retinol 0.5% in Squalane', brand:'Minimalist',
+    cat:'aging', type:'skin', safety:'yellow', safetyLabel:'Use with Caution (PM only)',
+    tags:['Anti-Aging','Fine Lines','Cell Renewal'], ings:['Retinol','Squalane','Vitamin E'],
+    prices:[
+      {store:'Amazon',   price:599, rating:4.3, delivery:'2 Days', url:'https://www.amazon.in'},
+      {store:'Nykaa',    price:649, rating:4.5, delivery:'3 Days', url:'https://www.nykaa.com'},
+      {store:'Flipkart', price:579, rating:4.1, delivery:'4 Days', url:'https://www.flipkart.com'},
+    ]
+  },
+  {
+    id:7, emoji:'☀️', name:'Ultra-Light SPF 50+ PA++++', brand:"Re'equil",
+    cat:'dullness', type:'skin', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['SPF','Daily Use','Lightweight'], ings:['Zinc Oxide','Titanium Dioxide'],
+    prices:[
+      {store:'Amazon',   price:499, rating:4.4, delivery:'1 Day',  url:'https://www.amazon.in'},
+      {store:'Nykaa',    price:549, rating:4.6, delivery:'2 Days', url:'https://www.nykaa.com'},
+      {store:'Flipkart', price:475, rating:4.2, delivery:'3 Days', url:'https://www.flipkart.com'},
+      {store:'Purplle',  price:489, rating:4.3, delivery:'4 Days', url:'https://www.purplle.com'},
+    ]
+  },
+  {
+    id:8, emoji:'🌱', name:'Anti Hair Fall Shampoo with Biotin', brand:'Minimalist',
+    cat:'hair_fall', type:'hair', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Hair Fall','Thinning','Biotin'], ings:['Biotin','Caffeine','Keratin'],
+    prices:[
+      {store:'Amazon',   price:399, rating:4.3, delivery:'2 Days', url:'https://www.amazon.in'},
+      {store:'Nykaa',    price:429, rating:4.5, delivery:'3 Days', url:'https://www.nykaa.com'},
+      {store:'Flipkart', price:385, rating:4.1, delivery:'4 Days', url:'https://www.flipkart.com'},
+    ]
+  },
+  {
+    id:9, emoji:'❄️', name:'Anti-Dandruff Scalp Serum 2%', brand:'Minimalist',
+    cat:'dandruff', type:'hair', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Dandruff','Flaky Scalp','Ketoconazole'], ings:['Ketoconazole 2%','Zinc Pyrithione'],
+    prices:[
+      {store:'Amazon',   price:499, rating:4.4, delivery:'2 Days', url:'https://www.amazon.in'},
+      {store:'Nykaa',    price:529, rating:4.6, delivery:'3 Days', url:'https://www.nykaa.com'},
+      {store:'Purplle',  price:480, rating:4.2, delivery:'4 Days', url:'https://www.purplle.com'},
+    ]
+  },
+  {
+    id:10, emoji:'🍯', name:'Argan Oil Hair Mask', brand:'Mamaearth',
+    cat:'frizz', type:'hair', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Frizz','Dry Hair','Argan Oil'], ings:['Argan Oil','Keratin','Vitamin E'],
+    prices:[
+      {store:'Amazon',   price:349, rating:4.2, delivery:'3 Days', url:'https://www.amazon.in'},
+      {store:'Flipkart', price:329, rating:4.0, delivery:'4 Days', url:'https://www.flipkart.com'},
+      {store:'Myntra',   price:359, rating:4.3, delivery:'3 Days', url:'https://www.myntra.com'},
+    ]
+  },
+  {
+    id:11, emoji:'🌊', name:'Salicylic Acid 2% Scalp Cleanser', brand:'Dot & Key',
+    cat:'scalp', type:'hair', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Oily Scalp','Buildup','Clarifying'], ings:['Salicylic Acid 2%','Tea Tree','Peppermint'],
+    prices:[
+      {store:'Nykaa',    price:449, rating:4.5, delivery:'2 Days', url:'https://www.nykaa.com'},
+      {store:'Amazon',   price:429, rating:4.3, delivery:'2 Days', url:'https://www.amazon.in'},
+      {store:'Tira',     price:459, rating:4.4, delivery:'3 Days', url:'https://www.tirabeauty.com'},
+    ]
+  },
+  {
+    id:12, emoji:'💆', name:'Onion Black Seed Hair Oil', brand:'Mamaearth',
+    cat:'hair_fall', type:'hair', safety:'green', safetyLabel:'Verified & Safe',
+    tags:['Hair Growth','Scalp Nourishment','Fall Reduction'], ings:['Onion Extract','Black Seed Oil','Redensyl'],
+    prices:[
+      {store:'Amazon',   price:299, rating:4.1, delivery:'2 Days', url:'https://www.amazon.in'},
+      {store:'Flipkart', price:279, rating:4.0, delivery:'3 Days', url:'https://www.flipkart.com'},
+      {store:'Myntra',   price:309, rating:4.2, delivery:'4 Days', url:'https://www.myntra.com'},
+      {store:'Purplle',  price:289, rating:4.1, delivery:'4 Days', url:'https://www.purplle.com'},
+    ]
+  },
+];
+
+let currentCat = 'all';
+
+function setFilter(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+function renderGrid() {
+  const sort = document.getElementById('sort-sel').value;
+  let list = currentCat === 'all' ? [...PRODUCTS] : PRODUCTS.filter(p=>p.cat===currentCat);
+  if (sort==='price_asc') list.sort((a,b)=>Math.min(...a.prices.map(x=>x.price))-Math.min(...b.prices.map(x=>x.price)));
+  if (sort==='rating') list.sort((a,b)=>Math.max(...b.prices.map(x=>x.rating))-Math.max(...a.prices.map(x=>x.rating)));
+
+  document.getElementById('prod-grid').innerHTML = list.map(p => {
+    const minPrice = Math.min(...p.prices.map(x=>x.price));
+    const sdotCls = {green:'sdot-g', yellow:'sdot-y', red:'sdot-r'}[p.safety];
+    const safetyEmoji = {green:'🟢',yellow:'🟡',red:'🔴'}[p.safety];
+    const typeBadgeCls = p.type === 'hair' ? 'pc-hair' : 'pc-concern';
+
+    const rows = p.prices.map(pr=>{
+      const best = pr.price===minPrice;
+      return `<tr class="${best?'best':''}">
+        <td class="store-name">${pr.store}${best?'<span class="low-badge">Lowest</span>':''}</td>
+        <td><span class="price-num">₹${pr.price}</span></td>
+        <td><span class="stars">★</span> ${pr.rating}</td>
+        <td style="color:var(--text-3);font-size:12px">${pr.delivery}</td>
+        <td><button class="buy-link" onclick="openStore('${pr.url}','${pr.store}')">Buy →</button></td>
+      </tr>`;
+    }).join('');
+
+    return `<div class="prod-card">
+      <div class="prod-card-head">
+        <div class="prod-emoji">${p.emoji}</div>
+        <div>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-brand">${p.brand}</div>
+          <div class="prod-category">${p.type==='hair'?'💇 Haircare':'🧴 Skincare'}</div>
+        </div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-chips">
+          ${p.tags.map(t=>`<span class="pc ${typeBadgeCls}">${t}</span>`).join('')}
+          <span class="pc pc-verified">✓ Verified</span>
+        </div>
+        <div class="safety-row">
+          <span class="sdot ${sdotCls}"></span>
+          ${safetyEmoji} ${p.safetyLabel}
+        </div>
+        <p style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--text-3);margin-bottom:8px">Price Comparison</p>
+        <table class="ptable">
+          <thead><tr><th>Store</th><th>Price</th><th>Rating</th><th>Delivery</th><th></th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <div class="prod-footer">
+        <span class="prod-ing-list">Key: ${p.ings.join(' · ')}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openStore(url, name) {
+  showToast(`Opening ${name}…`, 'success');
+  setTimeout(()=>window.open(url,'_blank'),350);
+}
+
+renderGrid();
+</script>
+</body>
+</html>

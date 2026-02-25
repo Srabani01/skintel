@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skin &amp; Hair Quiz — Skintel AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Skintel <em>AI</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quiz.html" class="active">Skin &amp; Hair Quiz</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="chatbot.html">AI Advisor</a></li>
+  </ul>
+  <div class="nav-auth">
+    <a href="login.html" class="btn-outline">Login</a>
+    <a href="signup.html" class="btn-gold">Get Started</a>
+  </div>
+  <button class="hamburger" id="hamburger">☰</button>
+</nav>
+
+<div class="quiz-page">
+  <div class="quiz-wrap">
+    <div class="quiz-header">
+      <span class="sec-eyebrow">Personalised Analysis</span>
+      <h1 class="sec-title">Discover your skin<br/>&amp; hair profile.</h1>
+      <p style="color:var(--text-2);font-size:15px;margin-top:12px">12 questions. Covers both skin and hair. Takes 3 minutes.</p>
+    </div>
+
+    <div class="progress-track"><div class="progress-thumb" id="prog-bar" style="width:8.33%"></div></div>
+    <div class="progress-label">
+      <span id="prog-label">Question 1 of 12</span>
+      <span id="prog-pct">8%</span>
+    </div>
+
+    <!-- Q1 SKIN TYPE -->
+    <div class="q-step active" id="q1">
+      <span class="q-category-badge badge-skin">Skin</span>
+      <h2>How does your skin feel by midday?</h2>
+      <p class="q-hint">Without reapplying any products after your morning routine.</p>
+      <div class="q-options">
+        <button class="q-opt" onclick="pick(this,'skin_oily')"><span class="oi">✨</span>Very shiny or greasy all over</button>
+        <button class="q-opt" onclick="pick(this,'skin_dry')"><span class="oi">🌵</span>Tight, flaky, or rough</button>
+        <button class="q-opt" onclick="pick(this,'skin_combo')"><span class="oi">⚡</span>Oily T-zone, dry cheeks</button>
+        <button class="q-opt" onclick="pick(this,'skin_normal')"><span class="oi">🌸</span>Balanced and comfortable</button>
+        <button class="q-opt" onclick="pick(this,'skin_sensitive')"><span class="oi">🌡️</span>Irritated, red, or reactive</button>
+      </div>
+      <div class="q-nav"><button class="q-back" style="visibility:hidden">←</button><button class="btn-gold" onclick="nextQ(1)">Next →</button></div>
+    </div>
+
+    <!-- Q2 SKIN CONCERNS -->
+    <div class="q-step" id="q2">
+      <span class="q-category-badge badge-skin">Skin</span>
+      <h2>What are your main skin concerns?</h2>
+      <p class="q-hint">Select all that apply.</p>
+      <div class="q-options">
+        <button class="q-opt multi" onclick="multi(this,'acne')"><span class="oi">😤</span>Acne &amp; Breakouts</button>
+        <button class="q-opt multi" onclick="multi(this,'pigmentation')"><span class="oi">🌑</span>Dark Spots / Pigmentation</button>
+        <button class="q-opt multi" onclick="multi(this,'dryness')"><span class="oi">🏜️</span>Dryness &amp; Dehydration</button>
+        <button class="q-opt multi" onclick="multi(this,'dullness')"><span class="oi">💤</span>Dullness / Uneven tone</button>
+        <button class="q-opt multi" onclick="multi(this,'aging')"><span class="oi">⏳</span>Fine Lines / Aging</button>
+        <button class="q-opt multi" onclick="multi(this,'sensitivity')"><span class="oi">🌡️</span>Redness / Sensitivity</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(2)">← Back</button><button class="btn-gold" onclick="nextQ(2)">Next →</button></div>
+    </div>
+
+    <!-- Q3 PORES -->
+    <div class="q-step" id="q3">
+      <span class="q-category-badge badge-skin">Skin</span>
+      <h2>How are your pores?</h2>
+      <p class="q-hint">Look closely at your nose and forehead area.</p>
+      <div class="q-options cols-3">
+        <button class="q-opt" onclick="pick(this,'pores_large')"><span class="oi">🔎</span>Visibly large</button>
+        <button class="q-opt" onclick="pick(this,'pores_medium')"><span class="oi">👁️</span>Slightly visible</button>
+        <button class="q-opt" onclick="pick(this,'pores_small')"><span class="oi">🔬</span>Barely visible</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(3)">← Back</button><button class="btn-gold" onclick="nextQ(3)">Next →</button></div>
+    </div>
+
+    <!-- Q4 SKIN SENSITIVITY -->
+    <div class="q-step" id="q4">
+      <span class="q-category-badge badge-skin">Skin</span>
+      <h2>How does your skin react to new products?</h2>
+      <p class="q-hint">Think about the last few times you tried something new.</p>
+      <div class="q-options">
+        <button class="q-opt" onclick="pick(this,'react_always')"><span class="oi">🚨</span>Often breaks out or reacts</button>
+        <button class="q-opt" onclick="pick(this,'react_sometimes')"><span class="oi">⚠️</span>Sometimes mildly reacts</button>
+        <button class="q-opt" onclick="pick(this,'react_rarely')"><span class="oi">✅</span>Rarely reacts</button>
+        <button class="q-opt" onclick="pick(this,'react_never')"><span class="oi">🏅</span>Almost never reacts</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(4)">← Back</button><button class="btn-gold" onclick="nextQ(4)">Next →</button></div>
+    </div>
+
+    <!-- Q5 HAIR TYPE -->
+    <div class="q-step" id="q5">
+      <span class="q-category-badge badge-hair">Hair</span>
+      <h2>How would you describe your hair naturally?</h2>
+      <p class="q-hint">Without any heat or styling products.</p>
+      <div class="q-options">
+        <button class="q-opt" onclick="pick(this,'hair_straight')"><span class="oi">📏</span>Straight &amp; fine</button>
+        <button class="q-opt" onclick="pick(this,'hair_wavy')"><span class="oi">〰️</span>Wavy &amp; medium</button>
+        <button class="q-opt" onclick="pick(this,'hair_curly')"><span class="oi">🌀</span>Curly &amp; thick</button>
+        <button class="q-opt" onclick="pick(this,'hair_coily')"><span class="oi">🌪️</span>Coily / tight curls</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(5)">← Back</button><button class="btn-gold" onclick="nextQ(5)">Next →</button></div>
+    </div>
+
+    <!-- Q6 HAIR CONCERNS -->
+    <div class="q-step" id="q6">
+      <span class="q-category-badge badge-hair">Hair</span>
+      <h2>What are your main hair &amp; scalp concerns?</h2>
+      <p class="q-hint">Select all that apply.</p>
+      <div class="q-options">
+        <button class="q-opt multi" onclick="multi(this,'hair_fall')"><span class="oi">🍂</span>Hair Fall / Thinning</button>
+        <button class="q-opt multi" onclick="multi(this,'dandruff')"><span class="oi">❄️</span>Dandruff / Flaky Scalp</button>
+        <button class="q-opt multi" onclick="multi(this,'frizz')"><span class="oi">💨</span>Frizz &amp; Unruliness</button>
+        <button class="q-opt multi" onclick="multi(this,'oily_scalp')"><span class="oi">💧</span>Oily Scalp</button>
+        <button class="q-opt multi" onclick="multi(this,'dry_scalp')"><span class="oi">🏜️</span>Dry / Itchy Scalp</button>
+        <button class="q-opt multi" onclick="multi(this,'damaged')"><span class="oi">⚡</span>Damaged / Breakage</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(6)">← Back</button><button class="btn-gold" onclick="nextQ(6)">Next →</button></div>
+    </div>
+
+    <!-- Q7 SCALP TYPE -->
+    <div class="q-step" id="q7">
+      <span class="q-category-badge badge-hair">Hair</span>
+      <h2>How often does your scalp get greasy?</h2>
+      <p class="q-hint">How many days after washing does oiliness appear?</p>
+      <div class="q-options">
+        <button class="q-opt" onclick="pick(this,'scalp_very_oily')"><span class="oi">💦</span>Within 1 day</button>
+        <button class="q-opt" onclick="pick(this,'scalp_oily')"><span class="oi">🌊</span>After 2 days</button>
+        <button class="q-opt" onclick="pick(this,'scalp_normal')"><span class="oi">🌤️</span>After 3–4 days</button>
+        <button class="q-opt" onclick="pick(this,'scalp_dry')"><span class="oi">☀️</span>Almost never / stays dry</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(7)">← Back</button><button class="btn-gold" onclick="nextQ(7)">Next →</button></div>
+    </div>
+
+    <!-- Q8 SUN EXPOSURE -->
+    <div class="q-step" id="q8">
+      <span class="q-category-badge badge-lifestyle">Lifestyle</span>
+      <h2>How much daily sun exposure do you get?</h2>
+      <div class="q-options">
+        <button class="q-opt" onclick="pick(this,'sun_none')"><span class="oi">🏠</span>Mostly indoors</button>
+        <button class="q-opt" onclick="pick(this,'sun_little')"><span class="oi">🌤️</span>Brief outdoor exposure</button>
+        <button class="q-opt" onclick="pick(this,'sun_moderate')"><span class="oi">☀️</span>Moderate outdoor time</button>
+        <button class="q-opt" onclick="pick(this,'sun_high')"><span class="oi">🏖️</span>High exposure daily</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(8)">← Back</button><button class="btn-gold" onclick="nextQ(8)">Next →</button></div>
+    </div>
+
+    <!-- Q9 DIET / WATER -->
+    <div class="q-step" id="q9">
+      <span class="q-category-badge badge-lifestyle">Lifestyle</span>
+      <h2>How much water do you drink daily?</h2>
+      <div class="q-options cols-3">
+        <button class="q-opt" onclick="pick(this,'water_low')"><span class="oi">💧</span>Under 4 glasses</button>
+        <button class="q-opt" onclick="pick(this,'water_mid')"><span class="oi">🥤</span>4–6 glasses</button>
+        <button class="q-opt" onclick="pick(this,'water_good')"><span class="oi">🚰</span>7+ glasses</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(9)">← Back</button><button class="btn-gold" onclick="nextQ(9)">Next →</button></div>
+    </div>
+
+    <!-- Q10 CURRENT ROUTINE -->
+    <div class="q-step" id="q10">
+      <span class="q-category-badge badge-lifestyle">Lifestyle</span>
+      <h2>What's your current skincare routine like?</h2>
+      <div class="q-options cols-1">
+        <button class="q-opt" onclick="pick(this,'routine_none')"><span class="oi">🤷</span>I have no routine at all</button>
+        <button class="q-opt" onclick="pick(this,'routine_basic')"><span class="oi">🧼</span>Just cleanser + moisturiser</button>
+        <button class="q-opt" onclick="pick(this,'routine_some')"><span class="oi">🧴</span>A few targeted products</button>
+        <button class="q-opt" onclick="pick(this,'routine_full')"><span class="oi">💆</span>Full multi-step AM + PM routine</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(10)">← Back</button><button class="btn-gold" onclick="nextQ(10)">Next →</button></div>
+    </div>
+
+    <!-- Q11 BUDGET -->
+    <div class="q-step" id="q11">
+      <span class="q-category-badge badge-lifestyle">Lifestyle</span>
+      <h2>What's your budget per product?</h2>
+      <div class="q-options cols-3">
+        <button class="q-opt" onclick="pick(this,'budget_low')"><span class="oi">💵</span>Under ₹500</button>
+        <button class="q-opt" onclick="pick(this,'budget_mid')"><span class="oi">💳</span>₹500–₹1500</button>
+        <button class="q-opt" onclick="pick(this,'budget_high')"><span class="oi">💎</span>₹1500+</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(11)">← Back</button><button class="btn-gold" onclick="nextQ(11)">Next →</button></div>
+    </div>
+
+    <!-- Q12 GOALS -->
+    <div class="q-step" id="q12">
+      <span class="q-category-badge badge-lifestyle">Lifestyle</span>
+      <h2>What's your primary goal right now?</h2>
+      <div class="q-options">
+        <button class="q-opt" onclick="pick(this,'goal_clear')"><span class="oi">✨</span>Clear skin &amp; fewer breakouts</button>
+        <button class="q-opt" onclick="pick(this,'goal_glow')"><span class="oi">🌟</span>Glow &amp; even skin tone</button>
+        <button class="q-opt" onclick="pick(this,'goal_hydrate')"><span class="oi">💦</span>Deep hydration &amp; plumpness</button>
+        <button class="q-opt" onclick="pick(this,'goal_hair_growth')"><span class="oi">🌱</span>Hair growth &amp; thickness</button>
+        <button class="q-opt" onclick="pick(this,'goal_antiage')"><span class="oi">⏰</span>Anti-aging &amp; firmness</button>
+        <button class="q-opt" onclick="pick(this,'goal_scalp')"><span class="oi">🧖</span>Scalp health</button>
+      </div>
+      <div class="q-nav"><button class="q-back" onclick="prevQ(12)">← Back</button><button class="btn-gold" onclick="showResult()">Get My Profile →</button></div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="q-step" id="q-result">
+      <div class="result-wrap">
+        <span class="sec-eyebrow">Your Personal Care Profile</span>
+        <h2 class="sec-title" style="margin:12px auto;max-width:500px"></h2>
+        <div class="result-profile-cards">
+          <div class="result-profile-card">
+            <div class="rpc-label">Skin Type</div>
+            <div class="rpc-type" id="res-skin-type">—</div>
+            <div class="rpc-chips" id="res-skin-chips"></div>
+          </div>
+          <div class="result-profile-card">
+            <div class="rpc-label">Hair Profile</div>
+            <div class="rpc-type" id="res-hair-type">—</div>
+            <div class="rpc-chips" id="res-hair-chips"></div>
+          </div>
+        </div>
+
+        <p style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Recommended Active Ingredients</p>
+        <div class="result-ingredients-list" id="res-ingredients"></div>
+
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+          <a href="products.html" class="btn-gold lg">View Matched Products →</a>
+          <a href="chatbot.html" class="btn-outline lg">Ask AI Advisor</a>
+        </div>
+        <p style="margin-top:20px;font-size:13px;color:var(--text-3)">
+          <a href="quiz.html" style="color:var(--gold)">Retake the quiz</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const TOTAL = 12;
+let step = 1;
+const ans = {};
+
+function updateProgress(s) {
+  const pct = Math.round((s/TOTAL)*100);
+  document.getElementById('prog-bar').style.width = pct+'%';
+  document.getElementById('prog-label').textContent = s <= TOTAL ? `Question ${s} of ${TOTAL}` : 'Your Profile';
+  document.getElementById('prog-pct').textContent = pct+'%';
+}
+
+function pick(btn, val) {
+  btn.closest('.q-options').querySelectorAll('.q-opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  ans[`q${step}`] = val;
+}
+
+function multi(btn, val) {
+  btn.classList.toggle('sel');
+  if (!ans[`q${step}`]) ans[`q${step}`] = [];
+  if (btn.classList.contains('sel')) { if (!ans[`q${step}`].includes(val)) ans[`q${step}`].push(val); }
+  else ans[`q${step}`] = ans[`q${step}`].filter(v=>v!==val);
+}
+
+function nextQ(s) {
+  const isMulti = document.querySelector(`#q${s} .q-opt.multi`);
+  const hasSel = document.querySelector(`#q${s} .q-opt.sel`);
+  if (!hasSel) { showToast('Please select at least one option.', 'error'); return; }
+  document.getElementById(`q${s}`).classList.remove('active');
+  step = s+1;
+  document.getElementById(`q${step}`).classList.add('active');
+  updateProgress(step);
+  window.scrollTo({top:180,behavior:'smooth'});
+}
+
+function prevQ(s) {
+  document.getElementById(`q${s}`).classList.remove('active');
+  step = s-1;
+  document.getElementById(`q${step}`).classList.add('active');
+  updateProgress(step);
+}
+
+function showResult() {
+  if (!document.querySelector('#q12 .q-opt.sel')) { showToast('Please select your primary goal.', 'error'); return; }
+
+  const skinMap = {
+    skin_oily:      ['Oily Skin',        'chip-skin'],
+    skin_dry:       ['Dry Skin',         'chip-skin'],
+    skin_combo:     ['Combination Skin', 'chip-skin'],
+    skin_normal:    ['Normal Skin',      'chip-skin'],
+    skin_sensitive: ['Sensitive Skin',   'chip-skin'],
+  };
+  const hairMap = {
+    hair_straight: 'Straight',
+    hair_wavy:     'Wavy',
+    hair_curly:    'Curly',
+    hair_coily:    'Coily',
+  };
+  const ingMap = {
+    acne:        ['Salicylic Acid','Niacinamide','Benzoyl Peroxide'],
+    pigmentation:['Vitamin C','Alpha Arbutin','Kojic Acid'],
+    dryness:     ['Hyaluronic Acid','Ceramides','Squalane'],
+    dullness:    ['Vitamin C','AHA (Glycolic)','Niacinamide'],
+    aging:       ['Retinol','Peptides','Vitamin C'],
+    sensitivity: ['Centella Asiatica','Panthenol','Aloe Vera'],
+    hair_fall:   ['Biotin','Caffeine','Redensyl'],
+    dandruff:    ['Ketoconazole','Zinc Pyrithione','Salicylic Acid'],
+    frizz:       ['Argan Oil','Keratin','Glycerin'],
+    oily_scalp:  ['Salicylic Acid','Tea Tree Oil','Niacinamide'],
+    dry_scalp:   ['Hyaluronic Acid','Aloe Vera','Ceramides'],
+    damaged:     ['Keratin','Olaplex Bond Builder','Protein'],
+  };
+
+  const [skinLabel] = skinMap[ans.q1] || ['Unknown Skin Type','chip-skin'];
+  const hairConcerns = ans.q6 || [];
+  const skinConcerns = ans.q2 || [];
+  const allConcerns = [...skinConcerns, ...hairConcerns];
+  const ings = new Set();
+  allConcerns.forEach(c => (ingMap[c]||[]).forEach(i=>ings.add(i)));
+  if (!ings.size) ['Niacinamide','Hyaluronic Acid','SPF 50'].forEach(i=>ings.add(i));
+
+  const concLabels = {acne:'Acne',pigmentation:'Pigmentation',dryness:'Dryness',dullness:'Dullness',aging:'Aging',sensitivity:'Sensitivity'};
+  const hairLabels = {hair_fall:'Hair Fall',dandruff:'Dandruff',frizz:'Frizz',oily_scalp:'Oily Scalp',dry_scalp:'Dry Scalp',damaged:'Damaged'};
+
+  document.getElementById('res-skin-type').textContent = skinLabel;
+  document.getElementById('res-skin-chips').innerHTML = skinConcerns.map(c=>`<span class="chip chip-skin">${concLabels[c]||c}</span>`).join('') || '<span class="chip chip-skin">General</span>';
+
+  const hairType = hairMap[ans.q5] || 'Normal';
+  document.getElementById('res-hair-type').textContent = hairType + ' Hair';
+  document.getElementById('res-hair-chips').innerHTML = hairConcerns.map(c=>`<span class="chip chip-hair">${hairLabels[c]||c}</span>`).join('') || '<span class="chip chip-hair">Maintenance</span>';
+
+  document.getElementById('res-ingredients').innerHTML = [...ings].slice(0,6).map(i=>`<span class="result-ing">${i}</span>`).join('');
+
+  document.getElementById(`q${step}`).classList.remove('active');
+  document.getElementById('q-result').classList.add('active');
+  document.getElementById('prog-bar').style.width = '100%';
+  document.getElementById('prog-label').textContent = 'Your Profile';
+  document.getElementById('prog-pct').textContent = '100%';
+
+  sessionStorage.setItem('skintelProfile', JSON.stringify({skinType:skinLabel, skinConcerns, hairType, hairConcerns, ingredients:[...ings]}));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

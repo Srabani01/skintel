@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Skin &amp; Hair Advisor — Skintel AI</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Skintel <em>AI</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quiz.html">Skin &amp; Hair Quiz</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="chatbot.html" class="active">AI Advisor</a></li>
+  </ul>
+  <div class="nav-auth">
+    <a href="login.html" class="btn-outline">Login</a>
+    <a href="signup.html" class="btn-gold">Get Started</a>
+  </div>
+  <button class="hamburger" id="hamburger">☰</button>
+</nav>
+
+<div class="chat-page">
+  <div class="chat-container">
+    <div class="chat-page-header">
+      <span class="sec-eyebrow">AI-Powered</span>
+      <h1 class="sec-title">Meet Skia.</h1>
+      <p style="color:var(--text-2);font-size:15px;margin-top:10px">Your personal skin &amp; hair advisor. Ask anything — ingredients, routines, product picks, or compatibility checks.</p>
+    </div>
+
+    <div class="chat-shell">
+      <div class="chat-bar">
+        <div class="chat-bar-avatar">🌿</div>
+        <div class="chat-bar-info">
+          <div class="chat-bar-name">Skia — AI Personal Care Advisor</div>
+          <div class="chat-bar-status"><span class="online-dot"></span> Online · Skintel AI</div>
+        </div>
+        <button class="chat-bar-clear" onclick="clearChat()">Clear chat</button>
+      </div>
+
+      <div class="chat-msgs" id="chat-msgs"></div>
+
+      <div class="chat-suggestions" id="chat-sug">
+        <button class="sug-btn" onclick="suggestSend(this)">What is Niacinamide for?</button>
+        <button class="sug-btn" onclick="suggestSend(this)">Routine for oily skin</button>
+        <button class="sug-btn" onclick="suggestSend(this)">How to reduce hair fall?</button>
+        <button class="sug-btn" onclick="suggestSend(this)">Can I mix Retinol + Vitamin C?</button>
+        <button class="sug-btn" onclick="suggestSend(this)">Best shampoo for dandruff?</button>
+        <button class="sug-btn" onclick="suggestSend(this)">Salicylic acid for scalp?</button>
+      </div>
+
+      <div class="chat-input-row">
+        <textarea id="chat-input" rows="1" placeholder="Ask about skin, hair, ingredients, routines…" oninput="autoGrow(this)"></textarea>
+        <button class="send-btn" id="send-btn" onclick="sendMsg()" title="Send">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const SYSTEM = `You are Skia, an expert AI personal care advisor for Skintel AI — a platform that provides personalised, ingredient-first skincare and haircare recommendations.
+
+Your knowledge covers:
+
+SKINCARE:
+- Skin types: oily, dry, combination, sensitive, normal, acne-prone
+- Actives: Niacinamide, Retinol/Retinoids, Vitamin C (Ascorbic Acid, MAP, THDA), AHAs (Glycolic, Lactic, Mandelic), BHAs (Salicylic Acid), PHAs, Hyaluronic Acid, Ceramides, Peptides, Alpha Arbutin, Azelaic Acid, Benzoyl Peroxide, Tranexamic Acid, Bakuchiol, Squalane
+- Building AM/PM routines, ingredient layering, compatibility rules
+- Skin concerns: acne, pigmentation, dullness, dryness, fine lines, sensitivity, redness
+
+HAIRCARE:
+- Hair types: straight, wavy, curly, coily
+- Hair concerns: hair fall/thinning, dandruff, frizz, oily scalp, dry scalp, damaged/breakage
+- Key ingredients: Biotin, Caffeine, Redensyl, Procapil, Minoxidil (OTC), Ketoconazole, Zinc Pyrithione, Selenium Sulfide, Argan Oil, Keratin, Olaplex, Hyaluronic Acid, Niacinamide, Salicylic Acid (scalp), Rosemary Oil
+- Routine: pre-wash oils, co-washing, LOC method, scalp massages, frequency
+
+PLATFORM CONTEXT:
+You are embedded in Skintel AI which has: Skin & Hair Quiz, Products page comparing prices across Amazon, Nykaa, Flipkart, Myntra, Purplle, Tira Beauty and more, and this chat. Reference these features naturally.
+
+STYLE:
+- Warm, science-backed, practical
+- Use bold for key terms, keep responses focused (3–6 sentences unless detail is requested)
+- Never condescending; meet users where they are
+- End complex medical advice with: "For persistent issues, a dermatologist or trichologist can help."
+- Indian brand knowledge: Minimalist, The Ordinary, Dot & Key, Plum, Mamaearth, Re'equil, Biotique, Lotus, Wow, Pilgrim, Derma Co`;
+
+let history = [];
+let busy = false;
+
+function init() {
+  addBot(`Hey there! I'm **Skia** 🌿, your personal care advisor at Skintel AI.
+
+I know skin, I know hair, and I know ingredients. Whether you want to build a routine, understand actives, tackle hair fall, or find the best product for your budget — I've got you.
+
+What's on your mind today?`);
+}
+
+function addBot(text) {
+  const msgs = document.getElementById('chat-msgs');
+  const d = document.createElement('div');
+  d.className = 'msg bot';
+  d.innerHTML = `<div class="msg-av bot-av">🌿</div><div class="msg-bub">${fmt(text)}</div>`;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUser(text) {
+  const msgs = document.getElementById('chat-msgs');
+  const d = document.createElement('div');
+  d.className = 'msg user';
+  d.innerHTML = `<div class="msg-av user-av">👤</div><div class="msg-bub">${esc(text)}</div>`;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function fmt(t) {
+  return t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
+}
+function esc(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function showTyping() {
+  const msgs = document.getElementById('chat-msgs');
+  const d = document.createElement('div');
+  d.className = 'msg bot typing-el';
+  d.innerHTML = `<div class="msg-av bot-av">🌿</div><div class="typing-bub"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>`;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+
+async function sendMsg() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || busy) return;
+
+  input.value = ''; input.style.height = 'auto';
+  document.getElementById('chat-sug').style.display = 'none';
+  addUser(text);
+  history.push({role:'user', content:text});
+
+  busy = true;
+  document.getElementById('send-btn').disabled = true;
+  const typing = showTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM,
+        messages: history
+      })
+    });
+    const data = await res.json();
+    typing.remove();
+    const reply = data.content?.[0]?.text;
+    if (!reply) throw new Error('no reply');
+    history.push({role:'assistant', content:reply});
+    addBot(reply);
+  } catch(e) {
+    typing.remove();
+    const fallback = getFallback(text);
+    history.push({role:'assistant', content:fallback});
+    addBot(fallback);
+  }
+
+  busy = false;
+  document.getElementById('send-btn').disabled = false;
+  document.getElementById('chat-input').focus();
+}
+
+function getFallback(q) {
+  const lq = q.toLowerCase();
+  if (lq.includes('niacinamide')) return `**Niacinamide** (Vitamin B3) is one of skincare's most versatile workhorses 🌟\n\nAt 5–10%, it tackles oiliness, enlarged pores, dullness, and fading dark spots all at once. It strengthens the skin barrier, is great for all skin types, and pairs safely with most ingredients. Start with 5% if you're new — Minimalist and The Ordinary both have excellent affordable options.`;
+  if (lq.includes('hair fall') || lq.includes('hair loss') || lq.includes('hair thinning')) return `Hair fall is super common and almost always treatable! Here's what actually works 🌱\n\n**Topical actives:** Minoxidil (5% foam, OTC), Caffeine serum, Redensyl/Procapil, Rosemary Oil (as effective as 2% Minoxidil in studies)\n**Nutritional:** Biotin, Iron, Zinc, Vitamin D deficiency are major culprits — get a blood panel done\n**Routine:** Scalp massages 5–10 min/day improve blood flow significantly\n\nMinimalist's Caffeine + Redensyl serum is excellent value. Mamaearth's Onion oil is popular too. For persistent hair fall, a trichologist visit is worthwhile.`;
+  if (lq.includes('dandruff')) return `**Dandruff** has two main causes: a yeast (Malassezia) overgrowth OR dry scalp — the treatments are actually different! 🔬\n\n**For fungal dandruff** (oily, yellowish flakes): Look for Ketoconazole 2%, Zinc Pyrithione, or Selenium Sulfide shampoos. Use medicated shampoo 2–3x/week.\n**For dry scalp** (small, white flakes): Use hydrating shampoos with Hyaluronic Acid or Aloe. Avoid hot water.\n\nDot & Key's Salicylic Acid scalp serum is great for clearing buildup. Minimalist's anti-dandruff serum with Ketoconazole 2% is highly rated.`;
+  if (lq.includes('retinol') || lq.includes('retinoid')) return `**Retinol** is the gold standard for anti-aging and skin texture — but it needs respect! 🕯️\n\nStart with 0.025–0.05%, use PM only, 2–3 nights/week. Build up slowly over 8–12 weeks. **Always** wear SPF the morning after.\n\n⚠️ Don't use Retinol on the same evening as: Vitamin C, AHAs/BHAs, or Benzoyl Peroxide.\n\nThe "retinol uglies" (initial dryness, peeling) are temporary — sandwich method helps: moisturiser → retinol → moisturiser. Minimalist 0.3% is a solid, affordable starting point.`;
+  if (lq.includes('vitamin c')) return `**Vitamin C** is your brightening, glow, and anti-aging powerhouse ✨\n\nPure Ascorbic Acid (10–20%) is most effective but oxidises quickly — store in a dark, cool place. Use in AM before SPF. Alternatives like MAP, THDA, or 3-O-Ethyl Ascorbate are more stable.\n\n⚠️ Layering with Niacinamide is fine — that myth is outdated at normal product concentrations. But don't mix with Retinol in the same step (pH clash).\n\nThe Ordinary's Vitamin C 23% is powerful. Dot & Key's Vitamin C serum is excellent for Indian skin tones.`;
+  if (lq.includes('salicylic') || lq.includes('bha')) return `**Salicylic Acid (BHA)** is the go-to for acne, clogged pores, and oily skin 🧪\n\nIt's oil-soluble, so it gets deep inside pores to dissolve excess sebum and dead skin. Effective at 0.5–2%. Use 2–3x/week PM, or daily if well-tolerated.\n\nFor **scalp**: Salicylic acid shampoos/serums are excellent for oily scalp, buildup, and scalp acne. Dot & Key and Minimalist both have great options.\n\nPair with Niacinamide to reduce irritation. Always follow with moisturiser!`;
+  if (lq.includes('spf') || lq.includes('sunscreen') || lq.includes('sun')) return `**SPF is the single most effective anti-aging product** — more than any serum 🌞\n\nFor Indian climate: minimum SPF 30, ideally **SPF 50 PA++++**. Apply every 2–3 hours outdoors.\n\n**Chemical sunscreens** (Re'equil, Neutrogena, Lotus Matte) — lightweight, cosmetically elegant\n**Mineral/Physical** (ISDIN, Dot & Key) — better for sensitive/acne-prone skin\n\nApply as the last step in AM routine after moisturiser. Yes, even on cloudy days — UVA rays penetrate clouds and glass!`;
+  if (lq.includes('frizz') || lq.includes('dry hair')) return `**Frizz** is almost always caused by moisture imbalance — your hair is trying to absorb humidity ✨\n\n**Solutions:**\n- **Hydrating shampoo + conditioner:** Look for Hyaluronic Acid, Glycerin, Aloe Vera\n- **Deep condition weekly:** Argan Oil or Shea Butter masks\n- **LOC method** (Liquid → Oil → Cream) for very dry or curly hair\n- **Avoid:** sulfates (SLS), alcohol-based products, heat without protectant\n\nMamaearth's Argan Oil mask is great value. L'Oreal Extraordinary Oil is a popular finishing serum. Always use a microfibre towel — regular towels cause frizz!`;
+  if (lq.includes('routine') && (lq.includes('oily') || lq.includes('acne'))) return `**AM Routine for Oily/Acne-Prone Skin:** 🧴\n1. Gentle foaming/gel cleanser (e.g., CeraVe Foaming)\n2. Niacinamide 10% serum\n3. Oil-free, lightweight gel moisturiser\n4. SPF 50 PA++++ (matte formula)\n\n**PM Routine:**\n1. Same cleanser\n2. BHA (Salicylic Acid 2%) — 3x/week\n3. Retinol 0.3% — alternate nights with BHA\n4. Gel moisturiser\n\nKey: don't over-cleanse, always moisturise, never skip SPF!`;
+  return `Great question! I'm Skia 🌿, and I specialise in skincare and haircare guidance.\n\nI can help you with ingredient explanations, building a routine, understanding your skin or hair type, ingredient compatibility, and product recommendations for Indian brands and budgets.\n\nTry taking the **Skin & Hair Quiz** for a personalised profile, or ask me something specific — like "routine for oily skin" or "how to reduce dandruff".`;
+}
+
+function suggestSend(btn) {
+  document.getElementById('chat-input').value = btn.textContent;
+  sendMsg();
+}
+
+function clearChat() {
+  history = [];
+  document.getElementById('chat-msgs').innerHTML = '';
+  document.getElementById('chat-sug').style.display = 'flex';
+  init();
+}
+
+function autoGrow(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  init();
+  document.getElementById('chat-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+  });
+});
+</script>
+</body>
+</html>
